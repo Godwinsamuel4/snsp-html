@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SN.SP Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="attached_assets/Snowy-Spring-logo_1757438803888_1758353294162_1758383996533.png" alt="SN.SP Logo">
+                <span>SN.SP Limited</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="visa-application.html">Visa</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin.html" class="active">Admin</a></li>
+                <li><button onclick="adminLogout()" style="background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Logout</button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Hero Section -->
+    <section class="admin-hero">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <p>Manage your travel agency operations</p>
+        </div>
+    </section>
+
+    <!-- Admin Navigation Tabs -->
+    <section class="admin-nav-section">
+        <div class="container">
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="bookings">Bookings</button>
+                <button class="tab-btn" data-tab="tours">Tour Packages</button>
+                <button class="tab-btn" data-tab="blogs">Blog Posts</button>
+                <button class="tab-btn" data-tab="testimonials">Testimonials</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Tab -->
+    <div id="overview" class="tab-content active">
+        <!-- Admin Statistics -->
+        <section class="admin-stats-section">
+            <div class="container">
+                <h2>Dashboard Overview</h2>
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>245</h3>
+                            <p>Total Clients</p>
+                            <small class="stat-change positive">+12 this week</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>89</h3>
+                            <p>Active Bookings</p>
+                            <small class="stat-change positive">+7 this week</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-suitcase"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="tourPackagesCount">6</h3>
+                            <p>Tour Packages</p>
+                            <small class="stat-change positive">+2 this month</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-blog"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="blogPostsCount">0</h3>
+                            <p>Blog Posts</p>
+                            <small class="stat-change">New feature</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Content -->
+        <section class="admin-form-section">
+            <div class="container">
+                <div class="admin-content-grid">
+                    <div class="admin-list-card">
+                        <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                        <div id="recentContentList" class="recent-content">
+                            <div class="content-item">
+                                <i class="fas fa-info-circle"></i>
+                                <p>No recent content updates</p>
+                                <span class="content-time">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-list-card">
+                        <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                        <div class="stats-list">
+                            <div class="stat-point">
+                                <span>Visa Success Rate</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="stat-point">
+                                <span>Customer Satisfaction</span>
+                                <span>98%</span>
+                            </div>
+                            <div class="stat-point">
+                                <span>Response Time</span>
+                                <span>< 2 hours</span>
+                            </div>
+                            <div class="stat-point">
+                                <span>Countries Served</span>
+                                <span>50+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bookings Tab -->
+    <div id="bookings" class="tab-content">
+        <section class="admin-bookings-section">
+            <div class="container">
+                <h2>Booking Management</h2>
+                <div class="bookings-filters">
+                    <select>
+                        <option value="all">All Bookings</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <button class="btn-primary" onclick="exportBookings()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                </div>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Client Name</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>Flight Booking</td>
+                                <td>2025-01-15</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>Visa Application</td>
+                                <td>2025-01-14</td>
+                                <td><span class="status processing">Processing</span></td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Mike Johnson</td>
+                                <td>Tour Package</td>
+                                <td>2025-01-13</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td><button class="btn-small">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tours Tab -->
+    <div id="tours" class="tab-content">
+        <section class="admin-form-section">
+            <div class="container">
+                <div class="admin-content-grid">
+                    <div class="admin-form-card">
+                        <h3><i class="fas fa-plus"></i> Add New Tour Package</h3>
+                        <form class="admin-form" id="addTourForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tourTitle">Tour Title</label>
+                                    <input type="text" id="tourTitle" name="tourTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tourSubtitle">Subtitle</label>
+                                    <input type="text" id="tourSubtitle" name="tourSubtitle">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tourDestination">Destination</label>
+                                    <input type="text" id="tourDestination" name="tourDestination" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tourDuration">Duration</label>
+                                    <input type="text" id="tourDuration" name="tourDuration" placeholder="e.g., 7 Days / 6 Nights">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tourStartDate">Start Date</label>
+                                    <input type="date" id="tourStartDate" name="tourStartDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tourEndDate">End Date</label>
+                                    <input type="date" id="tourEndDate" name="tourEndDate">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="tourDescription">Description</label>
+                                <textarea id="tourDescription" name="tourDescription" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="tourImage">Image URL</label>
+                                <input type="url" id="tourImage" name="tourImage" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tourSinglePrice">Single Occupancy Price (₦)</label>
+                                    <input type="number" id="tourSinglePrice" name="tourSinglePrice" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tourSharingPrice">Sharing Room Price (₦)</label>
+                                    <input type="number" id="tourSharingPrice" name="tourSharingPrice" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="tourIncludes">What's Included (comma-separated)</label>
+                                <input type="text" id="tourIncludes" name="tourIncludes" placeholder="International Flights, Visa Processing, Hotels, etc.">
+                            </div>
+                            <div class="form-group">
+                                <label for="tourBadge">Tour Badge</label>
+                                <select id="tourBadge" name="tourBadge">
+                                    <option value="winter">Winter Special</option>
+                                    <option value="spiritual">Spiritual Journey</option>
+                                    <option value="historical">Historical</option>
+                                    <option value="romantic">Romantic</option>
+                                    <option value="cultural">Cultural</option>
+                                    <option value="tropical">Tropical Paradise</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary btn-large">
+                                <i class="fas fa-plus"></i> Add Tour Package
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="admin-list-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                            <h3><i class="fas fa-list"></i> Existing Tour Packages</h3>
+                            <button class="btn-secondary" onclick="exportTours()" style="padding: 8px 16px; font-size: 0.9rem;">
+                                <i class="fas fa-download"></i> Export Tours
+                            </button>
+                        </div>
+                        <div id="toursList" class="admin-list">
+                            <div class="empty-state">
+                                <i class="fas fa-suitcase"></i>
+                                <p>No tours added yet. Create your first tour package!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Blogs Tab -->
+    <div id="blogs" class="tab-content">
+        <section class="admin-form-section">
+            <div class="container">
+                <div class="admin-content-grid">
+                    <div class="admin-form-card">
+                        <h3><i class="fas fa-blog"></i> Create New Blog Post</h3>
+                        <form class="admin-form" id="addBlogForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="blogTitle">Blog Title</label>
+                                    <input type="text" id="blogTitle" name="blogTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="blogCategory">Category</label>
+                                    <select id="blogCategory" name="blogCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="travel-tips">Travel Tips</option>
+                                        <option value="destinations">Destinations</option>
+                                        <option value="visa-guide">Visa Guide</option>
+                                        <option value="company-news">Company News</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="blogAuthor">Author</label>
+                                <input type="text" id="blogAuthor" name="blogAuthor" value="SN.SP Limited">
+                            </div>
+                            <div class="form-group">
+                                <label for="blogExcerpt">Excerpt</label>
+                                <textarea id="blogExcerpt" name="blogExcerpt" rows="2" placeholder="Brief summary of the post"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="blogContent">Content</label>
+                                <textarea id="blogContent" name="blogContent" rows="8" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="blogImage">Featured Image URL</label>
+                                <input type="url" id="blogImage" name="blogImage" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="blogTags">Tags (comma-separated)</label>
+                                <input type="text" id="blogTags" name="blogTags" placeholder="travel, visa, tips">
+                            </div>
+                            <button type="submit" class="btn-primary btn-large">
+                                <i class="fas fa-publish"></i> Publish Blog Post
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="admin-list-card">
+                        <h3><i class="fas fa-list"></i> Published Blog Posts</h3>
+                        <div id="blogsList" class="admin-list">
+                            <div class="empty-state">
+                                <i class="fas fa-blog"></i>
+                                <p>No blog posts yet. Create your first blog post!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Testimonials Tab -->
+    <div id="testimonials" class="tab-content">
+        <section class="admin-form-section">
+            <div class="container">
+                <div class="admin-content-grid">
+                    <div class="admin-form-card">
+                        <h3><i class="fas fa-star"></i> Add New Testimonial</h3>
+                        <form class="admin-form" id="addTestimonialForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clientName">Client Name</label>
+                                    <input type="text" id="clientName" name="clientName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="clientTitle">Client Title/Position</label>
+                                    <input type="text" id="clientTitle" name="clientTitle">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientService">Service Used</label>
+                                <select id="clientService" name="clientService">
+                                    <option value="">Select Service</option>
+                                    <option value="Flight Booking">Flight Booking</option>
+                                    <option value="Visa Application">Visa Application</option>
+                                    <option value="Tour Package">Tour Package</option>
+                                    <option value="Hotel Booking">Hotel Booking</option>
+                                    <option value="Study Abroad">Study Abroad</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="testimonialText">Testimonial</label>
+                                <textarea id="testimonialText" name="testimonialText" rows="4" required placeholder="Client's testimonial about our services..."></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clientPhoto">Client Photo URL</label>
+                                    <input type="url" id="clientPhoto" name="clientPhoto" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rating">Rating</label>
+                                    <select id="rating" name="rating" required>
+                                        <option value="5">5 Stars</option>
+                                        <option value="4">4 Stars</option>
+                                        <option value="3">3 Stars</option>
+                                        <option value="2">2 Stars</option>
+                                        <option value="1">1 Star</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary btn-large">
+                                <i class="fas fa-plus"></i> Add Testimonial
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="admin-list-card">
+                        <h3><i class="fas fa-list"></i> Client Testimonials</h3>
+                        <div id="testimonialsList" class="admin-list">
+                            <div class="empty-state">
+                                <i class="fas fa-comments"></i>
+                                <p>No testimonials yet. Add your first testimonial!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <section class="admin-actions-section">
+        <div class="container">
+            <h3>Quick Actions</h3>
+            <div class="admin-actions-grid">
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h4>Email Marketing</h4>
+                    <p>Send newsletters and promotional emails to your clients</p>
+                    <button class="btn-primary" onclick="openEmailMarketing()">
+                        <i class="fas fa-paper-plane"></i> Launch Campaign
+                    </button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Analytics Report</h4>
+                    <p>Generate detailed reports on bookings and customer behavior</p>
+                    <button class="btn-primary" onclick="openAnalyticsReport()">
+                        <i class="fas fa-download"></i> Generate Report
+                    </button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-backup"></i>
+                    </div>
+                    <h4>Data Backup</h4>
+                    <p>Create backup of all your business data and customer information</p>
+                    <button class="btn-primary" onclick="openDataBackup()">
+                        <i class="fas fa-cloud-upload"></i> Backup Now
+                    </button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h4>System Settings</h4>
+                    <p>Configure system preferences and business settings</p>
+                    <button class="btn-primary" onclick="openSystemSettings()">
+                        <i class="fas fa-wrench"></i> Open Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="attached_assets/Snowy-Spring-logo_1757438803888_1758353294162_1758383996533.png" alt="SN.SP Logo">
+                        <span>SN.SP Limited</span>
+                    </div>
+                    <p>Admin Dashboard - Manage your travel agency operations efficiently</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Back to Website</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="services.html">Services</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Admin Tools</h3>
+                    <ul>
+                        <li><a href="#overview">Dashboard</a></li>
+                        <li><a href="#bookings">Bookings</a></li>
+                        <li><a href="#tours">Tours</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 SN.SP (Snow Spring) Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Email Marketing Modal -->
+    <div id="emailMarketingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-envelope"></i> Email Marketing Campaign</h2>
+                <span class="close" onclick="closeModal('emailMarketingModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="emailCampaignForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="campaignName">Campaign Name</label>
+                        <input type="text" id="campaignName" name="campaignName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailSubject">Email Subject</label>
+                        <input type="text" id="emailSubject" name="emailSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipientList">Recipients (comma-separated emails)</label>
+                        <textarea id="recipientList" name="recipientList" rows="3" placeholder="email1@example.com, email2@example.com" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailTemplate">Email Template</label>
+                        <select id="emailTemplate" name="emailTemplate" onchange="updateEmailContent()">
+                            <option value="newsletter">Monthly Newsletter</option>
+                            <option value="promotion">Special Promotion</option>
+                            <option value="booking">Booking Confirmation</option>
+                            <option value="custom">Custom Message</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailContent">Email Content</label>
+                        <textarea id="emailContent" name="emailContent" rows="6" required></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn-secondary" onclick="previewEmail()">Preview</button>
+                        <button type="submit" class="btn-primary">Send Campaign</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Report Modal -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-bar"></i> Analytics Report</h2>
+                <span class="close" onclick="closeModal('analyticsModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="analytics-filters">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportPeriod">Report Period</label>
+                            <select id="reportPeriod" onchange="generateAnalytics()">
+                                <option value="week">Last 7 Days</option>
+                                <option value="month">Last 30 Days</option>
+                                <option value="quarter">Last 3 Months</option>
+                                <option value="year">Last Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType" onchange="generateAnalytics()">
+                                <option value="bookings">Booking Analytics</option>
+                                <option value="revenue">Revenue Report</option>
+                                <option value="customers">Customer Behavior</option>
+                                <option value="services">Service Performance</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div id="analyticsResults" class="analytics-results">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>Total Bookings</h4>
+                            <p class="analytics-number" id="totalBookings">245</p>
+                            <small class="analytics-change positive">+15% from last period</small>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Revenue Generated</h4>
+                            <p class="analytics-number" id="totalRevenue">₦12,450,000</p>
+                            <small class="analytics-change positive">+22% from last period</small>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Customer Satisfaction</h4>
+                            <p class="analytics-number" id="customerSat">98%</p>
+                            <small class="analytics-change positive">+3% from last period</small>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Most Popular Service</h4>
+                            <p class="analytics-text" id="popularService">Flight Booking</p>
+                            <small class="analytics-change">45% of all bookings</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn-secondary" onclick="exportReport('text')">Export Text</button>
+                    <button type="button" class="btn-primary" onclick="exportReport('excel')">Export Excel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Backup Modal -->
+    <div id="dataBackupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-backup"></i> Data Backup</h2>
+                <span class="close" onclick="closeModal('dataBackupModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="backup-options">
+                    <div class="backup-section">
+                        <h4>Select Data to Backup</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="backupBookings" checked> Booking Records</label>
+                            <label><input type="checkbox" id="backupCustomers" checked> Customer Information</label>
+                            <label><input type="checkbox" id="backupTours" checked> Tour Packages</label>
+                            <label><input type="checkbox" id="backupTestimonials" checked> Testimonials</label>
+                            <label><input type="checkbox" id="backupSettings" checked> System Settings</label>
+                        </div>
+                    </div>
+                    <div class="backup-section">
+                        <h4>Backup Options</h4>
+                        <div class="form-group">
+                            <label for="backupFormat">Export Format</label>
+                            <select id="backupFormat">
+                                <option value="json">JSON (Recommended)</option>
+                                <option value="csv">CSV (Excel Compatible)</option>
+                                <option value="xml">XML</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="backupName">Backup Name</label>
+                            <input type="text" id="backupName" value="SNSP_Backup_" readonly>
+                        </div>
+                    </div>
+                    <div class="backup-status" id="backupStatus">
+                        <p>Ready to create backup</p>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn-secondary" onclick="scheduleBackup()">Schedule Auto Backup</button>
+                    <button type="button" class="btn-primary" onclick="createBackup()">Create Backup Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Settings Modal -->
+    <div id="systemSettingsModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> System Settings</h2>
+                <span class="close" onclick="closeModal('systemSettingsModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="settings-tabs">
+                    <button class="settings-tab-btn active" onclick="showSettingsTab('general')">General</button>
+                    <button class="settings-tab-btn" onclick="showSettingsTab('business')">Business</button>
+                    <button class="settings-tab-btn" onclick="showSettingsTab('notifications')">Notifications</button>
+                    <button class="settings-tab-btn" onclick="showSettingsTab('security')">Security</button>
+                </div>
+                
+                <div id="generalSettings" class="settings-content active">
+                    <h4>General Settings</h4>
+                    <form class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="companyName">Company Name</label>
+                                <input type="text" id="companyName" value="SN.SP Limited">
+                            </div>
+                            <div class="form-group">
+                                <label for="timeZone">Time Zone</label>
+                                <select id="timeZone">
+                                    <option value="WAT" selected>West Africa Time (WAT)</option>
+                                    <option value="GMT">Greenwich Mean Time (GMT)</option>
+                                    <option value="EST">Eastern Standard Time (EST)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="defaultCurrency">Default Currency</label>
+                            <select id="defaultCurrency">
+                                <option value="NGN" selected>Nigerian Naira (₦)</option>
+                                <option value="USD">US Dollar ($)</option>
+                                <option value="EUR">Euro (€)</option>
+                                <option value="GBP">British Pound (£)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="businessSettings" class="settings-content">
+                    <h4>Business Information</h4>
+                    <form class="admin-form">
+                        <div class="form-group">
+                            <label for="businessAddress">Business Address</label>
+                            <textarea id="businessAddress" rows="3">Suite 15, Damin Plaza, Ring Road, Ibadan, Oyo State, Nigeria</textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="businessPhone">Phone Number</label>
+                                <input type="tel" id="businessPhone" value="+234-703-261-5370">
+                            </div>
+                            <div class="form-group">
+                                <label for="businessEmail">Email Address</label>
+                                <input type="email" id="businessEmail" value="info@snsp.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="businessHours">Business Hours</label>
+                            <input type="text" id="businessHours" value="Monday - Friday: 9:00 AM - 6:00 PM">
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="notificationSettings" class="settings-content">
+                    <h4>Notification Preferences</h4>
+                    <form class="admin-form">
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="emailNotifications" checked> Email Notifications</label>
+                            <label><input type="checkbox" id="bookingAlerts" checked> New Booking Alerts</label>
+                            <label><input type="checkbox" id="paymentNotifications" checked> Payment Notifications</label>
+                            <label><input type="checkbox" id="systemUpdates"> System Update Notifications</label>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="securitySettings" class="settings-content">
+                    <h4>Security Settings</h4>
+                    <form class="admin-form">
+                        <div class="form-group">
+                            <label for="sessionTimeout">Session Timeout (minutes)</label>
+                            <input type="number" id="sessionTimeout" value="60" min="15" max="480">
+                        </div>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="twoFactorAuth"> Enable Two-Factor Authentication</label>
+                            <label><input type="checkbox" id="loginAlerts" checked> Login Attempt Alerts</label>
+                            <label><input type="checkbox" id="dataEncryption" checked> Encrypt Stored Data</label>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="btn-secondary" onclick="resetSettings()">Reset to Defaults</button>
+                    <button type="button" class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin-functions.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "snsp-limited-travel",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["travel", "agency", "website", "express"],
+  "author": "SN.SP Limited",
+  "license": "ISC",
+  "description": "SN.SP Limited Travel Agency Website - Premier travel services in Nigeria",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

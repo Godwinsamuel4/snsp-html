@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Test - SN.SP Limited</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .link-list { list-style: none; padding: 0; }
+        .link-list li { margin: 10px 0; }
+        .link-list a { color: #007bff; text-decoration: none; padding: 8px 12px; border: 1px solid #007bff; border-radius: 4px; }
+        .link-list a:hover { background-color: #007bff; color: white; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>SN.SP Limited - Link Test Page</h1>
+    <p>Use this page to test all links and navigate through the website</p>
+
+    <div class="section">
+        <h2>Main Pages</h2>
+        <ul class="link-list">
+            <li><a href="index.html" target="_blank">Home Page</a></li>
+            <li><a href="services.html" target="_blank">Services</a></li>
+            <li><a href="about.html" target="_blank">About Us</a></li>
+            <li><a href="tours.html" target="_blank">Tours & Packages</a></li>
+            <li><a href="contact.html" target="_blank">Contact</a></li>
+            <li><a href="admin.html" target="_blank">Admin Dashboard</a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Service Pages</h2>
+        <ul class="link-list">
+            <li><a href="flight-booking.html" target="_blank">Flight Booking</a></li>
+            <li><a href="hotel-booking.html" target="_blank">Hotel Booking</a></li>
+            <li><a href="visa-application.html" target="_blank">Visa Application</a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Assets Test</h2>
+        <ul class="link-list">
+            <li><a href="attached_assets/Snowy-Spring-logo_1757438803888_1758353294162_1758383996533.png" target="_blank">Logo Image</a></li>
+            <li><a href="attached_assets/stock_images/canada_winter_destin_8e90835e.jpg" target="_blank">Canada Image</a></li>
+            <li><a href="attached_assets/IMG-20250916-WA0022_1758385943607.jpg" target="_blank">Team Photo</a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Test Results</h2>
+        <div id="testResults">
+            <p>Click the "Run All Tests" button to test all links</p>
+        </div>
+        <button onclick="testAllLinks()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Run All Tests</button>
+    </div>
+
+    <script>
+        function testAllLinks() {
+            const links = [
+                'index.html',
+                'services.html',
+                'about.html',
+                'tours.html',
+                'contact.html',
+                'admin.html',
+                'flight-booking.html',
+                'hotel-booking.html',
+                'visa-application.html'
+            ];
+            
+            const assets = [
+                'attached_assets/Snowy-Spring-logo_1757438803888_1758353294162_1758383996533.png',
+                'attached_assets/stock_images/canada_winter_destin_8e90835e.jpg',
+                'attached_assets/IMG-20250916-WA0022_1758385943607.jpg'
+            ];
+            
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML = '<h3>Testing Results:</h3>';
+            
+            // Test HTML files
+            links.forEach(link => {
+                fetch(link)
+                    .then(response => {
+                        if (response.ok) {
+                            resultsDiv.innerHTML += `<p class="success">✓ ${link} - OK</p>`;
+                        } else {
+                            resultsDiv.innerHTML += `<p class="error">✗ ${link} - Error ${response.status}</p>`;
+                        }
+                    })
+                    .catch(error => {
+                        resultsDiv.innerHTML += `<p class="error">✗ ${link} - Failed to load</p>`;
+                    });
+            });
+            
+            // Test assets
+            assets.forEach(asset => {
+                fetch(asset)
+                    .then(response => {
+                        if (response.ok) {
+                            resultsDiv.innerHTML += `<p class="success">✓ ${asset} - OK</p>`;
+                        } else {
+                            resultsDiv.innerHTML += `<p class="error">✗ ${asset} - Error ${response.status}</p>`;
+                        }
+                    })
+                    .catch(error => {
+                        resultsDiv.innerHTML += `<p class="error">✗ ${asset} - Failed to load</p>`;
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

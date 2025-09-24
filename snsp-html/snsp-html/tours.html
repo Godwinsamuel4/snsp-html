@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tours & Packages - SN.SP Limited - Premier Travel Agency Nigeria</title>
+    <meta name="description" content="Explore exclusive travel packages and dream destinations with SN.SP Limited. Book unforgettable tours to Canada, Jordan & Israel, Egypt, Italy, Turkey, and Mauritius with expert travel consultants.">
+    <meta name="keywords" content="travel tours Nigeria, holiday packages, vacation tours, Canada tours, Jordan tours, Israel tours, Egypt tours, Italy tours, Turkey tours, Mauritius tours, international travel packages, luxury tours Nigeria">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    
+
+/* ========= TOUR PACKAGES ========= */
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #0d1b2a;
+}
+
+.tour-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.tour-image-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.tour-image-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.tour-image-item:hover img {
+  transform: scale(1.1);
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.image-overlay h3 {
+  font-size: 1.2rem;
+}
+
+/* ========= WHY CHOOSE TOURS ========= */
+.why-choose-tours-section {
+  padding: 60px 0;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.why-choose-tours-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #0d1b2a;
+}
+
+.tour-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.benefit-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+}
+
+.benefit-icon {
+  font-size: 2rem;
+  color: #f4d03f;
+  margin-bottom: 15px;
+}
+
+/* ========= CTA SECTION ========= */
+.cta-section {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #0d1b2a, #1b263b);
+  text-align: center;
+  color: #fff;
+}
+
+.cta-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+.cta-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: #f4d03f;
+  color: #0d1b2a;
+}
+
+.btn-primary:hover {
+  background: #d4ac0d;
+}
+
+.btn-secondary {
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background: #fff;
+  color: #0d1b2a;
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" title="SN.SP Limited - Premier Travel Agency Nigeria">
+                <img src="attached_assets/Snowy-Spring-logo_1757438803888_1758353294162_1758383996533.png" alt="SN.SP Limited Travel Agency Logo">
+                <span>SN.SP Limited</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="tours.html" class="active">Tours</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="visa-application.html">Visa</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tours Hero Section -->
+    <section class="service-hero">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&h=1080&fit=crop&crop=center" alt="Amazing Travel Destinations - World Map and Compass">
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Amazing Travel Destinations</h1>
+                <p>Explore the world with our carefully curated tour packages designed for unforgettable experiences</p>
+                <p class="hero-subtitle">From winter wonderlands to holy pilgrimages, ancient pyramids to romantic getaways - your next adventure awaits!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Packages Grid -->
+    <section class="tour-packages-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Tour Packages</h2>
+                <p>Handpicked destinations with comprehensive travel arrangements</p>
+            </div>
+
+            <div class="tour-gallery-grid">
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0022_1758385943607.jpg" alt="Canada Winter Tour">
+                    <div class="image-overlay">
+                        <h3>Canada Winter Tour</h3>
+                    </div>
+                </div>
+                
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0023_1758385943608.jpg" alt="Jordan & Israel Holy Land Tour">
+                    <div class="image-overlay">
+                        <h3>Jordan & Israel Tour</h3>
+                    </div>
+                </div>
+                
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0024_1758385943608.jpg" alt="Egypt Historical Tour">
+                    <div class="image-overlay">
+                        <h3>Egypt Historical Tour</h3>
+                    </div>
+                </div>
+                
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0025_1758385943609.jpg" alt="Italy Romance Tour">
+                    <div class="image-overlay">
+                        <h3>Italy Romance Tour</h3>
+                    </div>
+                </div>
+                
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0026_1758385943609.jpg" alt="Turkey Cultural Tour">
+                    <div class="image-overlay">
+                        <h3>Turkey Cultural Tour</h3>
+                    </div>
+                </div>
+                
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0027_1758385943610.jpg" alt="Mauritius Paradise Tour">
+                    <div class="image-overlay">
+                        <h3>Mauritius Paradise Tour</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0028_1758385943610.jpg" alt="Winter Wonderland Package">
+                    <div class="image-overlay">
+                        <h3>Winter Wonderland Package</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0029_1758385943611.jpg" alt="Cultural Heritage Tour">
+                    <div class="image-overlay">
+                        <h3>Cultural Heritage Tour</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0030_1758385943611.jpg" alt="Adventure Explorer Package">
+                    <div class="image-overlay">
+                        <h3>Adventure Explorer Package</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0031_1758385943612.jpg" alt="Luxury Escape Tour">
+                    <div class="image-overlay">
+                        <h3>Luxury Escape Tour</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0032_1758385943613.jpg" alt="Historical Discovery Tour">
+                    <div class="image-overlay">
+                        <h3>Historical Discovery Tour</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0033_1758385943613.jpg" alt="Tropical Paradise Package">
+                    <div class="image-overlay">
+                        <h3>Tropical Paradise Package</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0034_1758385943614.jpg" alt="Spiritual Journey Tour">
+                    <div class="image-overlay">
+                        <h3>Spiritual Journey Tour</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0035_1758385943614.jpg" alt="Cultural Immersion Package">
+                    <div class="image-overlay">
+                        <h3>Cultural Immersion Package</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0036_1758385943615.jpg" alt="Romantic Getaway Tour">
+                    <div class="image-overlay">
+                        <h3>Romantic Getaway Tour</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0037_1758385943616.jpg" alt="Family Adventure Package">
+                    <div class="image-overlay">
+                        <h3>Family Adventure Package</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0038_1758385943616.jpg" alt="Premium Travel Experience">
+                    <div class="image-overlay">
+                        <h3>Premium Travel Experience</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0039_1758385943617.jpg" alt="Executive Business Tour">
+                    <div class="image-overlay">
+                        <h3>Executive Business Tour</h3>
+                    </div>
+                </div>
+
+                <div class="tour-image-item">
+                    <img src="attached_assets/IMG-20250916-WA0040_1758385943617.jpg" alt="Exclusive VIP Package">
+                    <div class="image-overlay">
+                        <h3>Exclusive VIP Package</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Our Tours -->
+    <section class="why-choose-tours-section">
+        <div class="container">
+            <h2>Why Choose Our Tour Packages?</h2>
+            <p>Experience the difference with our expertly crafted travel experiences</p>
+
+            <div class="tour-benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Expert Tour Guides</h3>
+                    <p>Professional, knowledgeable local guides who bring destinations to life with fascinating stories and insider knowledge.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <h3>All-Inclusive Packages</h3>
+                    <p>Everything taken care of - flights, visas, accommodation, transfers, and tours. No hidden costs or surprises.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock assistance during your travels. Our support team is always available for any concerns or emergencies.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Premium Experience</h4>
+                    <p>Carefully selected hotels, restaurants, and activities to ensure you get the best value and unforgettable memories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Book Your Dream Adventure?</h2>
+            <p>Contact our expert travel consultants to customize your perfect tour package and get exclusive deals for your next unforgettable journey around the world.</p>
+            <div class="cta-buttons">
+<a href="contact.html" class="btn-primary"
+   style="background: #3498db; color: #fff; border-radius: 6px; padding: 12px 24px; display: inline-flex; align-items: center; gap: 8px;">
+   <i class="fas fa-envelope"></i> Contact Us Today
+</a>
+
+                <a href="tel:+2347032615370" class="btn-secondary">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="attached_assets/Snowy-Spring-logo_1757438803888_1758353294162_1758383996533.png" alt="SN.SP Logo">
+                        <span>SN.SP Limited</span>
+                    </div>
+                    <p>Nigeria's leading travel agency specializing in international flight booking, visa application services, hotel reservations, and exclusive tour packages. Our experienced travel consultants are committed to making your travel dreams a reality with personalized service and competitive pricing.</p>
+                    <div class="social-links">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="https://facebook.com/ssgtravels" target="_blank"><i class="fab fa-facebook"></i></a>
+                            <a href="https://twitter.com/ssgtravels" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="https://instagram.com/ssgtravels" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://linkedin.com/company/ssgtravels" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="visa-application.html">Visa</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Popular Tours</h3>
+                    <ul>
+                        <li><a href="#canada">Canada Winter Tour</a></li>
+                        <li><a href="#jordan-israel">Holy Land Pilgrimage</a></li>
+                        <li><a href="#egypt">Egypt Historical Tour</a></li>
+                        <li><a href="#italy">Italy Romance Tour</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> Suite 15, Damin Plaza, Ring Road, Ibadan</p>
+                        <p><i class="fas fa-phone"></i> +234 703 261 5370</p>
+                        <p><i class="fas fa-phone"></i> +234 901 593 2925</p>
+                        <p><i class="fas fa-envelope"></i> info@ssgtravels.com</p>
+                        <p><i class="fas fa-globe"></i> Visit us at our office</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 SN.SP (Snow Spring) Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
